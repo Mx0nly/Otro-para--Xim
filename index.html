@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Love Galaxy 💫</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      box-shadow:
+        100px 200px white, 300px 400px white, 500px 100px white,
+        700px 300px white, 900px 600px white, 1100px 200px white,
+        1300px 500px white, 1500px 100px white;
+      animation: moveStars 60s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveStars {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-1000px); }
+    }
+
+    .scene {
+      perspective: 1000px;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    .phrase-container,
+    .image-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    .phrase {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) rotateY(20deg);
+      font-size: 2em;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      animation: descend 12s ease-in-out forwards;
+      white-space: nowrap;
+    }
+
+    .floating-img {
+      position: absolute;
+      width: 80px;
+      animation: descend 14s ease-in-out forwards;
+      filter: drop-shadow(0 0 10px #ff69b4);
+    }
+
+    @keyframes descend {
+      0% {
+        top: -10%;
+        opacity: 0;
+        transform: translateX(-50%) rotateY(20deg) scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) rotateY(0deg) scale(1);
+      }
+      100% {
+        top: 110%;
+        opacity: 0;
+        transform: translateX(-50%) rotateY(-20deg) scale(0.8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="Golden Hour.mp3" type="audio/mpeg" />
+    Tu navegador no soporta audio.
+  </audio>
+
+  <div class="stars"></div>
+
+  <div class="scene">
+    <div class="phrase-container" id="phraseContainer"></div>
+    <div class="image-container" id="imageContainer"></div>
+  </div>
+
+  <script>
+    const frases = [
+      "Te amo más que ayer 💖", "Eres mi universo 🌌", "Contigo todo brilla ✨", "Mi corazón late por ti 💓",
+      "I love uuuu 💘", "Eres mi luz en la oscuridad 🔮",
+      "Tu sonrisa es mi sol 🌞", "Cada día contigo es un milagro 💫", "Eres mi canción favorita 🎶",
+      "Quiero abrazarte hasta que el tiempo se detenga ⏳", "Tus ojos son mi hogar 🏠", "Me haces creer en la magia ✨",
+      "Eres mi sueño hecho realidad 🌈", "No hay cielo sin ti ☁️", "Tu voz es mi paz 🎧", "Eres mi razón de todo 💘",
+      "Contigo, todo tiene sentido 🧭", "Eres mi poema sin final 📜", "Tu amor me da alas 🕊️", "Eres mi refugio en la tormenta 🌧️",
+      "Cada beso tuyo es un universo 💋", "Tu risa es mi melodía favorita 🎵", "Eres mi destino marcado por las estrellas ⭐",
+      "Sin ti, el mundo pierde color 🎨", "Tu ternura me desarma 💞", "Eres mi mejor historia 📖", "Me haces volar sin alas 🪶",
+      "Tu mirada me hipnotiza 🌀", "Eres mi paz en el caos 🧘", "Tu amor me transforma 🔥", "Eres mi todo en este mundo 🌍",
+      "Quiero perderme en tus abrazos 🤗", "Eres mi inspiración diaria 💡", "Tu presencia es mi regalo 🎁",
+      "Eres mi luna en la noche 🌙", "Tu amor es mi superpoder 🦸", "Eres mi razón para sonreír 😊",
+      "Cada segundo contigo es eterno ⏱️", "Eres mi dulce locura 🍭", "Tu amor me hace invencible 🛡️",
+      "Eres mi estrella fugaz 🌠", "Tu voz me calma el alma 🫧", "Eres mi fuego y mi calma 🔥🧊",
+      "Tu amor me hace brillar 💎", "Eres mi rincón favorito 🛋️", "Tu ternura me derrite 🍫",
+      "Eres mi sol en días grises 🌥️", "Tu amor me da vida 🌱", "Eres mi magia secreta 🪄", "Tu sonrisa ilumina mi mundo 💡"
+    ];
+
+    const imagenes = [
+      "cat1.jpeg",
+      "cat2.jpeg",
+      "cat3.jpeg",
+      "cat4.jpeg",
+      "cat5.jpeg",
+      "cat6.jpeg",
+      "cat7.jpeg",
+      "cat8.jpeg",
+      "cat9.jpeg",
+      "cat10.jpeg"
+    ];
+
+    function crearFrase(texto) {
+      const frase = document.createElement("div");
+      frase.className = "phrase";
+      frase.textContent = texto;
+
+      frase.style.left = `${Math.random() * 80 + 10}%`;
+      const color = getNeonColor();
+      frase.style.color = color;
+      frase.style.textShadow = `0 0 10px ${color}, 0 0 20px ${color}`;
+      const inclinacion = Math.random() < 0.5 ? -20 : 20;
+      frase.style.transform = `translateX(-50%) rotateY(${inclinacion}deg)`;
+
+      document.getElementById("phraseContainer").appendChild(frase);
+      setTimeout(() => frase.remove(), 12000);
+    }
+
+    function crearImagen(src) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.className = "floating-img";
+      img.style.left = `${Math.random() * 80 + 10}%`;
+      img.style.transform = `translateX(-50%) rotateY(${Math.random() < 0.5 ? -15 : 15}deg)`;
+
+      document.getElementById("imageContainer").appendChild(img);
+      setTimeout(() => img.remove(), 14000);
+    }
+
+    function getNeonColor() {
+      const colors = ["#ff00ff", "#00ffff", "#ffcc00", "#ff3366", "#66ff66", "#ff6699", "#33ccff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    setInterval(() => {
+      const frase = frases[Math.floor(Math.random() * frases.length)];
+      crearFrase(frase);
+    }, 1300);
+
+    setInterval(() => {
+      const imgSrc = imagenes[Math.floor(Math.random() * imagenes.length)];
+      crearImagen(imgSrc);
+    }, 4000);
+  </script>
+</body>
+</html>
